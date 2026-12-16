@@ -127,12 +127,23 @@ assert 'aria-label="View figure"' not in pub and 'publication_preview/' not in p
 assert pub.count('aria-label="BibTeX"')==len(papers)
 assert pub.count('aria-label="Open DOI"')==sum(bool(live_doi(p)) for p in papers.values())
 assert pub.count('aria-label="Open PDF"')==sum(bool(p.get('pdf')) for p in papers.values())
-talks=(out/'talks/index.html').read_text(encoding="utf-8")
-events=[x for group in data('talks') for x in group['contents']]
-entries=talks.split('<article class="entry">')[1:]
+def activities(page):
+    source=(out/page/'index.html').read_text(encoding='utf-8')
+    return [s.split('</article>',1)[0] for s in source.split('<article class="record activity ')[1:]]
+courses,students=data('teaching'),data('supervision')
+teaching=activities('teaching')
+assert len(teaching)==len(courses)+len(students)
+for course,entry in zip(courses,teaching):
+    assert 'assets/img/marks/'+course['logo'] in entry and escape(course['name']) in entry
+    assert all(f'href="{escape(url)}"' in entry for url in course['links'].values())
+for student,entry in zip(students,teaching[len(courses):]):
+    assert 'class="icon scholarship"' in entry and escape(student['name']) in entry
+events=[(x,x.get('icon',group['icon'])) for group in data('talks') for x in group['contents']]
+entries=activities('talks')
 assert len(entries)==len(events)
-for event,entry in zip(events,entries):
-    entry=entry.split('</article>')[0]
+for (event,symbol),entry in zip(events,entries):
+    assert f'class="icon {symbol}"' in entry and escape(event['institution']) in entry
+    assert all(f'href="{escape(item["link"])}"' in entry for item in event.get('linkitems',[]))
     key=event.get('paper')
     if key:
         assert escape(event.get('title',papers[key]['title'])) in entry

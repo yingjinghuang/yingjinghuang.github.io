@@ -118,16 +118,18 @@ h3 a{color:inherit}
 .service{grid-template-columns:4.5rem minmax(0,1fr) auto}
 .service img{border-radius:3px;box-shadow:0 2px 6px #0f233823}
 .service .links{margin-top:.45rem}
-.award{grid-template-columns:3rem minmax(0,1fr) auto;gap:1.2rem;padding:1.13rem 0}
+.award,.activity{grid-template-columns:3rem minmax(0,1fr) auto;gap:1.2rem}
+.activity{align-items:start;padding:1.43rem 0}
+.award{padding:1.13rem 0}
 .award h3{font-size:1.115rem}
 .award p{color:var(--muted);font-size:.96rem}
 .award .links{margin-top:.3rem}
-.award .emblem{width:3rem;aspect-ratio:1;border-radius:50%;background:var(--sky);color:var(--blue)}
-.award .icon{width:1.52rem;height:1.52rem;stroke-width:1.6}
-.award.fellowship .emblem{color:#17665f;background:#e6f4f0}
-.award.distinction .emblem{color:#966017;background:#fff3dd}
-.dark .award.fellowship .emblem{color:#93ded2;background:#163939}
-.dark .award.distinction .emblem{color:#efc586;background:#3e3123}
+.award .emblem,.activity:not(.institution) .emblem{width:100%;aspect-ratio:1;border-radius:50%;background:var(--sky);color:var(--blue)}
+.award .icon,.activity .icon{width:1.52rem;height:1.52rem;stroke-width:1.6}
+.award.fellowship .emblem,.activity:is(.slides,.supervision) .emblem{color:#17665f;background:#e6f4f0}
+.award.distinction .emblem,.activity.poster .emblem{color:#966017;background:#fff3dd}
+.dark .award.fellowship .emblem,.dark .activity:is(.slides,.supervision) .emblem{color:#93ded2;background:#163939}
+.dark .award.distinction .emblem,.dark .activity.poster .emblem{color:#efc586;background:#3e3123}
 .grant{border-top:1px solid var(--line);padding:1.8rem 0 2.4rem;break-inside:avoid}
 .grant-funder{display:flex;align-items:center;gap:1.35rem}
 .grant-funder img{width:6.25rem;flex:none}
@@ -302,9 +304,9 @@ nav [aria-current]{font-weight:700}
 .record h3{font-size:1.08rem}
 .record-text p{font-size:.94rem}
 .service{grid-template-columns:3.25rem minmax(0,1fr)}
-.award{grid-template-columns:2.55rem minmax(0,1fr)}
-.award .emblem{width:2.55rem}
-.award .icon{width:1.32rem;height:1.32rem}
+.award,.activity{grid-template-columns:2.55rem minmax(0,1fr)}
+.award .icon,.activity .icon{width:1.32rem;height:1.32rem}
+.activity{column-gap:.8rem}
 .grant{padding:1.25rem 0}
 .grant-funder{gap:.85rem}
 .grant-funder img{width:4.7rem}

@@ -1,6 +1,7 @@
 [
   {
     "title": "Invited Talks",
+    "icon": "microphone",
     "type": "time_table",
     "contents": [
       {
@@ -26,6 +27,7 @@
       {
         "title": "Analysis methods and applications of street view imagery",
         "institution": "Nanjing Normal University",
+        "icon": "webinar",
         "location": "Online",
         "year": 2025,
         "sort_month": "2025-08",
@@ -42,6 +44,7 @@
       {
         "title": "Intelligent computational representation of urban imagery",
         "institution": "GISChat (a non-profit GIS knowledge-sharing platform organized by Chinese scholars)",
+        "icon": "webinar",
         "location": "Online",
         "year": 2025,
         "sort_month": "2025-08",
@@ -59,6 +62,7 @@
   },
   {
     "title": "Conference Talks",
+    "icon": "slides",
     "type": "time_table",
     "contents": [
       {
@@ -134,6 +138,7 @@
   },
   {
     "title": "Conference Posters",
+    "icon": "poster",
     "type": "time_table",
     "contents": [
       {

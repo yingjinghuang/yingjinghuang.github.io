@@ -21,6 +21,8 @@ pages=dict(home="Home",publications="Publications",grants="Grants",teaching="Tea
 main_nav=('home','publications','grants','teaching','talks','news')
 more_nav=('experiences','awards','services')
 icons={
+"microphone":'<rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 10v1.5a7 7 0 0 0 14 0V10M12 18.5V22m-4 0h8"/>',
+"webinar":'<rect x="2" y="3" width="20" height="15" rx="2"/><path d="m10 7 5.5 3.5L10 14zM12 18v3m-4 0h8"/>',
 "travel":'<path d="M21 3c-1-1-3-.4-4.3.9l-4.5 4.5-8.1-1.6-1.6 1.6 6.7 3.2-3.8 4.6-2.6.1-1.1 1.1 3.1 1.8 1.8 3.1 1.1-1.1.1-2.6 4.6-3.8 3.2 6.7 1.6-1.6-1.6-8.1 4.5-4.5C21.4 6 22 4 21 3Z"/>',
 "fellowship":'<circle cx="12" cy="9" r="6.5"/><path d="M8 14.5 6 22l6-3 6 3-2-7.5M9.5 9l1.7 1.7L15 7"/>',
 "scholarship":'<path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/>',
@@ -218,15 +220,21 @@ def row(when,title,desc='',detail='',urls=None):
     return f'''<article class="entry"><span>{esc(str(when))}</span><div><h3>{esc(title)}</h3>
       {('<p>'+desc+'</p>') if desc else ''}{('<p class="minor">'+detail+'</p>') if detail else ''}{links(urls)}</div></article>'''
 def teaching():
-    return '<h2>Courses</h2>'+''.join(row(x['term'],x['name'],x['institution'],x['role'],x['links']) for x in data('teaching'))+'<h2>Student supervision</h2>'+''.join(row(x['term'],x['name'],x['degree'],x['role']) for x in data('supervision'))
+    courses=''.join(illustrated_entry('activity institution',mark(x['logo'],(48,48)),
+                    x['term'],x['name'],x['institution'],x['role'],x['links']) for x in data('teaching'))
+    students=''.join(illustrated_entry('activity supervision',icon('scholarship'),
+                     x['term'],x['name'],x['degree'],x['role']) for x in data('supervision'))
+    return '<h2>Courses</h2>'+courses+'<h2>Student supervision</h2>'+students
 def talks():
-    def item(event):
+    def item(event,group_icon):
+        symbol=event.get('icon',group_icon)
         urls={i['linkname']:i['link'] for i in event.get('linkitems',[])}
         for kind in ('slides','poster'):
             if kind in event:urls[kind.title()+' (PDF)']=event[kind]
         if 'publication' in event:urls['Publication']=event['publication']
-        return row(event['description'][0],event['title'],esc(event['institution']),esc(event['location']),urls)
-    return ''.join('<h2>'+esc(g['title'])+'</h2>'+''.join(item(x) for x in g['contents']) for g in talk_groups)
+        return illustrated_entry('activity '+symbol,icon(symbol),event['description'][0],
+                                 event['title'],event['institution'],esc(event['location']),urls)
+    return ''.join('<h2>'+esc(g['title'])+'</h2>'+''.join(item(x,g['icon']) for x in g['contents']) for g in talk_groups)
 def mark(filename,box=(60,56)):
     src='assets/img/marks/'+filename
     return f'<img {image_attrs(out/src,*box)} src="{esc(src)}" alt="" decoding="async">'
