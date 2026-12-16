@@ -179,7 +179,6 @@ h3 a{color:inherit}
 .pop[open]{display:contents}
 .pop[open]::details-content{flex:0 0 100%;min-width:0;order:3}
 .pop .pane{flex:0 0 100%;min-width:0;background:var(--sky);order:3;margin-top:.35rem;padding:1.1rem;border-radius:.65rem}
-.pop img{max-height:480px;margin:auto;border-radius:.3rem}
 .pop pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--body);font:400 .9rem/1.55 ui-monospace,Consolas,monospace}
 .clip{display:flex;align-items:center;gap:.65rem;float:right;margin:0 0 .45rem .6rem}
 .clip:has(button[hidden]){display:none}

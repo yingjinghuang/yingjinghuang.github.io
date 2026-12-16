@@ -22,7 +22,6 @@ icons={
 "pdf":'<path d="M5 3h10l4 4v14H5zM14 3v5h5M12 10v7m-3-3 3 3 3-3"/>',
 "cite":'<path fill="currentColor" stroke="none" d="M3 5.5h7.5V12c0 4.3-2.6 6.7-6.7 7.5v-2.8c2.3-.7 3.2-1.8 3.4-3.7H3zm10.5 0H21V12c0 4.3-2.6 6.7-6.7 7.5v-2.8c2.3-.7 3.2-1.8 3.4-3.7h-4.2z"/>',
 "website":'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/>',
-"figure":'<rect x="3" y="3" width="18" height="18" rx="2.4"/><circle cx="8.2" cy="8.2" r="1.6"/><path d="m3 17 4-4 3.5 3.5 6-7 4.5 5"/>',
 "code":'<path d="m7.5 7-5 5 5 5m9-10 5 5-5 5M14 4l-4 16" stroke-width="2"/>',
 "dataset":'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>',
 "copy":'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>',
@@ -160,9 +159,6 @@ def paper_actions(p):
     controls.append(control('cite','BibTeX',body=copy+'<pre>'+esc(p['bib'])+'</pre>'))
     for key,label in [('website','Study website'),('code','Source code'),('dataset','Research data')]:
         if p.get(key):controls.append(control(key,label,url=p[key]))
-    if p.get('preview'):
-        pic='assets/img/publication_preview/'+p['preview']
-        controls.append(control('figure','View figure',body=f'<img loading="lazy" src="{pic}" alt="Figure from {esc(p["title"])}">'))
     return ''.join(controls)
 def citation(p):
     label=p["kind"]

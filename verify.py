@@ -78,6 +78,8 @@ for paper in papers.values():
     assert not re.search(r'^\s*(alias|version|pdf|abbr|code|website|dataset)\s*=',paper['bib'],flags=re.M)
 for action in re.findall(r'<(?:a|button|summary) [^>]*class="tool[^"]*"[^>]*>',pub):
     assert 'aria-label=' in action and 'data-hint=' in action
+assert not any('preview' in p for p in papers.values())
+assert 'aria-label="View figure"' not in pub and 'publication_preview/' not in pub
 assert pub.count('aria-label="BibTeX"')==len(papers)
 assert pub.count('aria-label="Open DOI"')==sum(bool(live_doi(p)) for p in papers.values())
 assert all('finding =' not in p['bib'] and 'highlight =' not in p['bib'] for p in papers.values())
