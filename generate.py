@@ -20,6 +20,8 @@ icons={
 "list":'<path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.2"/>',
 "doi":'<path d="M10 14l4-4M7.5 10.5 5 13a4.25 4.25 0 0 0 6 6l3-3M16.5 13.5 19 11a4.25 4.25 0 0 0-6-6l-3 3" stroke-width="2.2"/>',
 "pdf":'<path d="M5 3h10l4 4v14H5zM14 3v5h5M12 10v7m-3-3 3 3 3-3"/>',
+"slides":'<path d="M2 4h20M4 4v12h16V4M12 16v5m-4 0 4-3 4 3M7 12l3-3 3 2 4-4"/>',
+"poster":'<rect x="4" y="2.5" width="16" height="19" rx="1.5"/><path d="M8 7h8M8 11h3v6H8zM14 11h2m-2 3h2m-2 3h2"/>',
 "cite":'<path fill="currentColor" stroke="none" d="M3 5.5h7.5V12c0 4.3-2.6 6.7-6.7 7.5v-2.8c2.3-.7 3.2-1.8 3.4-3.7H3zm10.5 0H21V12c0 4.3-2.6 6.7-6.7 7.5v-2.8c2.3-.7 3.2-1.8 3.4-3.7h-4.2z"/>',
 "website":'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/>',
 "code":'<path d="m7.5 7-5 5 5 5m9-10 5 5-5 5M14 4l-4 16" stroke-width="2"/>',
@@ -78,6 +80,22 @@ def read_papers():
         papers[key]=f
     return dict(sorted(papers.items(),key=lambda i:i[1]['year'],reverse=True))
 papers=read_papers()
+def read_talks():
+    """Keep the event and its publication linked to the same presentation file."""
+    groups=data('talks')
+    materials={}
+    for group in groups:
+        for event in group['contents']:
+            if 'paper' not in event:continue
+            key=event['paper']
+            paper=papers[key]
+            event.setdefault('title',paper['title'])
+            event['publication']='@publications#'+key
+            for kind in ('slides','poster'):
+                if kind in event:
+                    materials.setdefault(key,[]).append((kind,event[kind]))
+    return groups,materials
+talk_groups,materials=read_talks()
 def read_highlights():
     """Home page order is independent of the order of the bibliography."""
     items=data('highlights')
@@ -157,6 +175,8 @@ def paper_actions(p):
         if p.get(key):controls.append(control(key,label,url=prefix+p[key]))
     copy=f'''<div class="clip"><span aria-live="polite"></span><button hidden class="tool copy" type="button" aria-label="Copy BibTeX" data-hint="Copy BibTeX">{icon('copy')}{icon('check')}</button></div>'''
     controls.append(control('cite','BibTeX',body=copy+'<pre>'+esc(p['bib'])+'</pre>'))
+    for kind,url in materials.get(p['id'],[]):
+        controls.append(control(kind,'Open '+kind+' (PDF)',url=url))
     for key,label in [('website','Study website'),('code','Source code'),('dataset','Research data')]:
         if p.get(key):controls.append(control(key,label,url=p[key]))
     return ''.join(controls)
@@ -188,7 +208,13 @@ def row(when,title,desc='',detail='',urls=None):
 def teaching():
     return '<h2>Courses</h2>'+''.join(row(x['term'],x['name'],x['institution'],x['role'],x['links']) for x in data('teaching'))+'<h2>Student supervision</h2>'+''.join(row(x['term'],x['name'],x['degree'],x['role']) for x in data('supervision'))
 def talks():
-    return ''.join('<h2>'+g['title']+'</h2>'+''.join(row(x['description'][0],x['title'],esc(x['institution']),x['location'],{i['linkname']:i['link'] for i in x.get('linkitems',[])}) for x in g['contents']) for g in data('talks'))
+    def item(event):
+        urls={i['linkname']:i['link'] for i in event.get('linkitems',[])}
+        for kind in ('slides','poster'):
+            if kind in event:urls[kind.title()+' (PDF)']=event[kind]
+        if 'publication' in event:urls['Publication']=event['publication']
+        return row(event['description'][0],event['title'],esc(event['institution']),esc(event['location']),urls)
+    return ''.join('<h2>'+esc(g['title'])+'</h2>'+''.join(item(x) for x in g['contents']) for g in talk_groups)
 def experience():
     items=data('experiences')
     def item(x):return row(x["date"],x["institution"],x["role"]+" · "+x["location"],x["detail"])

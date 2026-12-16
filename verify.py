@@ -82,6 +82,27 @@ assert not any('preview' in p for p in papers.values())
 assert 'aria-label="View figure"' not in pub and 'publication_preview/' not in pub
 assert pub.count('aria-label="BibTeX"')==len(papers)
 assert pub.count('aria-label="Open DOI"')==sum(bool(live_doi(p)) for p in papers.values())
+assert pub.count('aria-label="Open PDF"')==sum(bool(p.get('pdf')) for p in papers.values())
+talks=(out/'talks/index.html').read_text(encoding="utf-8")
+events=[x for group in data('talks') for x in group['contents']]
+entries=talks.split('<article class="entry">')[1:]
+assert len(entries)==len(events)
+for event,entry in zip(events,entries):
+    entry=entry.split('</article>')[0]
+    key=event.get('paper')
+    if key:
+        assert escape(event.get('title',papers[key]['title'])) in entry
+        assert f'href="../publications/index.html#{key}"' in entry
+        citation=pub.split(f'id="{key}"',1)[1].split('</article>')[0]
+    for kind in ('slides','poster'):
+        if kind not in event:continue
+        url=event[kind]
+        assert url.startswith('https://')
+        assert f'href="{escape(url)}">{kind.title()} (PDF)</a>' in entry
+        if key:
+            assert url!=papers[key].get('pdf')
+            assert f'aria-label="Open {kind} (PDF)"' in citation
+            assert f'href="{escape(url)}"' in citation
 assert all('finding =' not in p['bib'] and 'highlight =' not in p['bib'] for p in papers.values())
 assert all('assets/img/compass.svg' in f.read_text(encoding="utf-8") for f in docs if f.name=='index.html')
 assert all(p['id'] in docs[(out/'publications/index.html').resolve()].ids for p in papers.values())

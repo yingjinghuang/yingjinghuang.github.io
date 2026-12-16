@@ -6,6 +6,8 @@ Open `dist/index.html` in a browser. All site pages, research illustrations, pro
 
 ## Content
 
+- Name shared PDFs `YYYY-Venue-Type-ShortTitle.pdf`. Use the publication year for a Paper and the event year for Slides or a Poster. For example, `2023-CEUS-Paper-VisionLSTM.pdf` and `2024-AAG-Slides-VisionLSTM.pdf` describe the same work. Rename the existing Drive file in place to preserve its link.
+- In `content/talks.json`, set `paper` to the published BibTeX key. The entry uses the paper title unless a separate talk title is supplied. Add the public `slides` or `poster` URL once here. Both Talks and Publications will link to that file. Keep the article PDF in `content/papers.bib` and use `linkitems` for other resources such as videos.
 The public site in `dist/` works on a static file host. It has no server, runtime package manager, Ruby, or Jekyll requirement. Update the source once and refresh the HTML locally with Python 3.10 or later. No changes are pushed by any of these scripts.
 
 - Edit `content/profile.json` for the bio, employer and contact details. The introduction array contains one paragraph per line and supports **bold** and Markdown links. The description field is the short search snippet. Home shows email, Google Scholar, GitHub, ORCID and LinkedIn. The CV page also links to ResearchGate. A single copyright line closes each page. ProfileHan.woff is a Noto Sans CJK SC subset for the names in this bio. Other Chinese characters use the available system fonts.
