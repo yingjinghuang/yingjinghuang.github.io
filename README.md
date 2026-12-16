@@ -24,6 +24,8 @@ The public site in `dist/` works on a static file host. It has no server, runtim
 
 ## Refresh and verify
 
+The build reads local PNG, JPEG, WebP and SVG dimensions to reserve space for logos, covers and news images. Use an SVG with a viewBox. Size the surrounding layout in CSS and leave the artwork proportional. The HTML includes bounded fallback dimensions for slow or outdated stylesheets. Changes to CSS or JavaScript automatically refresh the version in the page links.
+
 Run these commands from this folder. If a news or other page is retired, remove that retired page from the local output after checking its path. Verification catches extra pages.
 
 ```sh

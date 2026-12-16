@@ -2,11 +2,16 @@
 from html import escape as esc
 from datetime import date
 from pathlib import Path
+from hashlib import sha256
+from image_sizes import image_attrs
 import json, re
 root=Path(__file__).resolve().parent
 out=root/'dist'
 content=root/'content'
 base='https://yingjinghuang.github.io/'
+def asset_url(path):
+    version=sha256((out/path).read_bytes()).hexdigest()[:12]
+    return f'{path}?v={version}'
 def data(key):
     return json.loads((content/(key+'.json')).read_text(encoding="utf-8"))
 person=data('profile')
@@ -47,7 +52,7 @@ icons={
 "sun":'<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
 "search":'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/>'}
 def icon(n):
-    return f'<svg class="icon {n.split()[0]}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{icons[n]}</svg>'
+    return f'<svg class="icon {n.split()[0]}" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{icons[n]}</svg>'
 def links(d):
     return '<div class="links">'+''.join(f'<a href="{esc(url)}">{esc(title)}</a>' for title,url in d.items())+'</div>' if d else ''
 def contacts(include_researchgate=False):
@@ -126,7 +131,7 @@ def section(label,key):
 def highlight(item):
     arrow=icon('outward' if item.get('link_to_site') else 'forward')
     return f'''<article class="mini">
-      <img width="300" height="200" alt="" src="assets/img/{esc(item['artwork'])}">
+      <img width="180" height="120" alt="" src="assets/img/{esc(item['artwork'])}">
       <h3 class="study-heading"><a href="{esc(item['link'])}">{esc(item['highlight'])}{arrow}</a></h3>
       <div class="study-citation">
         <cite>{esc(item['title'])}</cite>
@@ -222,8 +227,9 @@ def talks():
         if 'publication' in event:urls['Publication']=event['publication']
         return row(event['description'][0],event['title'],esc(event['institution']),esc(event['location']),urls)
     return ''.join('<h2>'+esc(g['title'])+'</h2>'+''.join(item(x) for x in g['contents']) for g in talk_groups)
-def mark(filename):
-    return f'<img src="assets/img/marks/{esc(filename)}" alt="" decoding="async">'
+def mark(filename,box=(60,56)):
+    src='assets/img/marks/'+filename
+    return f'<img {image_attrs(out/src,*box)} src="{esc(src)}" alt="" decoding="async">'
 def illustrated_entry(style, image, when, title, description, detail='', urls=None):
     detail_html=f'<p class="minor">{detail}</p>' if detail else ''
     return f'''<article class="record {style}">
@@ -245,7 +251,7 @@ def grants():
         fields=[('Role',x['role']),('Funding',x['amount']),('Project period',x['period'])]
         facts=''.join(f'<div><dt>{label}</dt><dd>{esc(value)}</dd></div>' for label,value in fields)
         return f'''<article class="grant">
-          <div class="grant-funder">{mark(x['logo'])}<div><p>{esc(x['city'])}</p><p lang="de">{esc(x['funder'])}</p></div></div>
+          <div class="grant-funder">{mark(x['logo'],(100,48))}<div><p>{esc(x['city'])}</p><p lang="de">{esc(x['funder'])}</p></div></div>
           <h2>{esc(x['title'])}</h2><p class="grant-subtitle">{esc(x['subtitle'])}</p>
           <dl>{facts}</dl>
           <div class="links"><a href="{esc(x['project'])}">University of Vienna project record {icon('outward')}</a>
@@ -257,7 +263,8 @@ def reviewing(group):
     for j in group['journals']:
         name=esc(j['name'])
         picture=esc(j['cover'])
-        items.append(f'''<li><a href="{esc(j['url'])}"><img width="100" height="134" loading="lazy" decoding="async" alt="" src="assets/img/journals/{picture}"><span>{name}</span></a></li>''')
+        size=image_attrs(out/'assets/img/journals'/j['cover'],96,120)
+        items.append(f'''<li><a href="{esc(j['url'])}"><img {size} loading="lazy" decoding="async" alt="" src="assets/img/journals/{picture}"><span>{name}</span></a></li>''')
     return f'''<section class="reviewing" aria-labelledby="journals-heading">
     <div class="review-heading"><h2 id="journals-heading">{esc(group['title'])}</h2>
       <div class="views" role="radiogroup" aria-label="Journal view">
@@ -275,7 +282,7 @@ def services():
         for x in g.get('entries',[]):
             label='Special issue' if 'year' in x else 'Workshop'
             desc=' · '.join(v for v in (x['role'],x['venue'],x.get('location')) if v)
-            s+=illustrated_entry('service',mark(x['image']),x.get('year') or x['date'],x['title'],desc,urls={label:x['url']})
+            s+=illustrated_entry('service',mark(x['image'],(72,86)),x.get('year') or x['date'],x['title'],desc,urls={label:x['url']})
     return s
 def story(n,full=False):
     title=n.get('title')
@@ -288,7 +295,9 @@ def story(n,full=False):
         else:
             paragraphs.append('<p>'+block.replace('\n','<br>')+'</p>')
     body=decorate(''.join(paragraphs))
-    if n.get('image'):body+=f'<img class="event" loading="lazy" alt="{esc(title)}" src="assets/img/{n["image"]}">'
+    if n.get('image'):
+        src='assets/img/'+n['image']
+        body+=f'<img class="event" {image_attrs(out/src,800,680)} loading="lazy" alt="{esc(title)}" src="{esc(src)}">'
     if full:return f'<p class="date">{news_lead(n)}{day(n["date"])}</p>{body}<p><a href="@news">All news</a></p>'
     if title:body=news_lead(n)+f'<a href="@news/{n["id"]}">{esc(title)}</a>'
     else:body=body.replace('<p>','<p>'+news_lead(n),1)
@@ -334,6 +343,8 @@ def render():
 <body><main><h1>Yingjing Huang</h1><p><a href="{esc(target)}">Continue to the updated page</a></p></main></body></html>''',encoding='utf-8')
 
     pageset=contents()
+    stylesheet=asset_url('assets/style.css')
+    script=asset_url('assets/site.js')
     for key,(title,body) in pageset.items():
         slug='' if key=='home' else key+'/'
         folder=out/slug
@@ -343,12 +354,12 @@ def render():
         desc=person['description'] if not title else f'{title} · {person["name"]}, {person["institution"]}'
         html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)+' · ' if title else ''}Yingjing Huang</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{base+slug}"><link rel="icon" type="image/svg+xml" href="assets/img/compass.svg"><link rel="stylesheet" href="assets/style.css">
-<script defer src="assets/site.js"></script><script defer src="assets/analytics.js"></script></head><body>{head}<main id="main">{page_content(key,title,body)}</main>{footer()}</body></html>'''
+<link rel="canonical" href="{base+slug}"><link rel="icon" type="image/svg+xml" href="assets/img/compass.svg"><style>img{{max-width:100%;height:auto}}</style><link rel="stylesheet" href="{stylesheet}">
+<script defer src="{script}"></script><script defer src="assets/analytics.js"></script></head><body>{head}<main id="main">{page_content(key,title,body)}</main>{footer()}</body></html>'''
         (folder/'index.html').write_text(relative(html,slug.count('/')),encoding='utf-8')
-    missing='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    missing=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Yingjing Huang</title><meta name="robots" content="noindex">
-<link rel="icon" href="/assets/img/compass.svg"><link rel="stylesheet" href="/assets/style.css"></head>
+<link rel="icon" href="/assets/img/compass.svg"><link rel="stylesheet" href="/{stylesheet}"></head>
 <body><main class="wrap inner"><h1>Page not found</h1><p class="lead">This link may be out of date.</p>
 <p><a href="/">Home</a> · <a href="/publications/">Publications</a> · <a href="/news/">News</a></p></main>'''+footer()+'</body></html>'
     (out/'404.html').write_text(missing,encoding='utf-8')

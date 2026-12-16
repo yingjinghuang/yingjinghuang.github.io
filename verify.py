@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from collections import Counter
 import re
-from generate import live_doi, legacy_news_links, out, pages, papers, highlights, news, data, person, introduction, main_nav, more_nav
+from generate import live_doi, legacy_news_links, out, pages, papers, highlights, news, data, person, introduction, main_nav, more_nav, asset_url
+from image_sizes import dimensions
 from html import escape
 class Scan(HTMLParser):
     def __init__(self):
@@ -20,7 +21,20 @@ class Scan(HTMLParser):
             if key in attrs:
                 value=attrs[key]
                 if not urlsplit(value).scheme:self.refs.append(value)
-        if tag=='img':assert 'alt' in attrs
+        if tag=='img':
+            assert 'alt' in attrs and 'src' in attrs
+            src=attrs['src'].split('assets/img/',1)[1]
+            width,height=int(attrs['width']),int(attrs['height'])
+            iw,ih=dimensions(out/'assets/img'/src)
+            assert width>0 and height>0
+            # One dimension is rounded to a whole CSS pixel in the generated HTML.
+            assert min(abs(width-height*iw/ih),abs(height-width*ih/iw))<=.51,src
+            if src.startswith('marks/'):
+                assert width<=104 and height<=90,src
+            if src.startswith('journals/'):
+                assert width<=96 and height<=120,src
+        if tag=='svg' and 'icon' in attrs.get('class','').split():
+            assert attrs['width']==attrs['height'] and 0<int(attrs['width'])<=32
 docs={}
 legacy=dict(legacy_news_links())
 for f in out.rglob('*.html'):
@@ -30,8 +44,11 @@ for f in out.rglob('*.html'):
     if f.relative_to(out).as_posix() in legacy:
         target=legacy[f.relative_to(out).as_posix()]
         assert tree.refs==[target] and ('content="0;url='+escape(target)+'"') in source
+    else:
+        assert asset_url('assets/style.css') in source,f
     assert tree.h1==1,f
     if f.name=='index.html':
+        assert asset_url('assets/site.js') in source,f
         menu=source.split('<nav id="nav"',1)[1].split('</nav>',1)[0]
         assert 'data-route="grants"' in menu.split('<details',1)[0],f
         assert menu.count('aria-current="page"')==1,f
