@@ -113,7 +113,8 @@ def live_doi(p):
     # Link the released manuscript until the proceedings DOI resolves.
     return p.get('doi') and not p.get('version')
 def mainlink(p):
-    return 'https://doi.org/'+p['doi'] if live_doi(p) else p['pdf']
+    if live_doi(p):return 'https://doi.org/'+p['doi']
+    return p.get('url') or p['pdf']
 def section(label,key):
     return f'<div class="section-title"><h2>{label}</h2><a href="@{key}">All {pages[key].lower()}</a></div>'
 def highlight(item):

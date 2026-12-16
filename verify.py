@@ -71,9 +71,15 @@ for paper in papers.values():
     key=paper.get('doi',paper['title']).casefold()
     assert key not in seen,key
     seen.add(key)
+    citation=pub.split(f'id="{paper["id"]}"',1)[1].split('</article>')[0]
+    if paper.get('pdf'):
+        assert paper['pdf'].startswith('https://')
+        pdf_links=re.findall(r'<a [^>]*aria-label="Open PDF"[^>]*href="([^"]+)"',citation)
+        assert pdf_links==[escape(paper['pdf'])],paper['id']
     if paper.get('version'):
         assert paper['kind']=='Conference' and paper['version'] in ('Conference version','Workshop version')
-        assert paper['pdf'].startswith('https://') and paper['pdf']==paper['url']
+        assert paper['pdf'] and paper['url'].startswith('https://')
+        assert f'<h3><a href="{escape(paper["url"])}">' in citation
         assert 'href="https://doi.org/'+paper.get('doi','-')+'"' not in pub
     assert not re.search(r'^\s*(alias|version|pdf|abbr|code|website|dataset)\s*=',paper['bib'],flags=re.M)
 for action in re.findall(r'<(?:a|button|summary) [^>]*class="tool[^"]*"[^>]*>',pub):
