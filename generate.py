@@ -76,6 +76,11 @@ def footer():
     return f'<footer><small>© {date.today().year} {esc(person["name"])}</small></footer>'
 def day(d):
     return date.fromisoformat(d).strftime('%b %d, %Y').replace(' 0',' ')
+def author_roles(first_author,co_first,corresponding):
+    roles=[]
+    if first_author==person['name'] or co_first:roles.append('first')
+    if corresponding:roles.append('corresponding')
+    return roles or ['other']
 def read_papers():
     # The bibliography uses one field per line, as in the original site.
     papers={}
@@ -88,6 +93,11 @@ def read_papers():
         if not ('journal' in f or 'booktitle' in f) or re.search('preprint|arxiv|under review|forthcoming|in press',raw,re.I):
             raise ValueError(f'Check publication status for {key} before adding to the public bibliography')
         auth=[' '.join(reversed([p.strip() for p in a.split(',')])) for a in f['author'].split(' and ')]
+        for flag in ('co_first','corresponding'):
+            value=f.get(flag,'false').casefold()
+            if value not in ('true','false'):raise ValueError(f'Invalid {flag} for {key}')
+            f[flag]=value=='true'
+        f['roles']=author_roles(auth[0],f['co_first'],f['corresponding'])
         clean=[x for x in raw.strip().splitlines() if not re.match(r'\s*(bibtex_show|version|alias|pdf|co_first|selected|preview|abbr|code|website|dataset|highlight|finding|artwork|corresponding)\s*=',x)]
         f.update(id=key,bib='\n'.join(clean).replace(',\n}', '\n}'),names=', '.join(auth),kind='Conference' if typ=='inproceedings' else 'Journal',venue=f.get('journal') or f.get('booktitle'))
         papers[key]=f
@@ -200,10 +210,12 @@ def citation(p):
     version=' · '+esc(p['version']) if p.get('version') else ''
     title=esc(p['title'])
     main=esc(mainlink(p))
-    author=esc(p['names']).replace('Yingjing Huang','<strong>Yingjing Huang</strong>')
-    role=' · Co-first author' if p.get("co_first") else (' · Corresponding author' if p.get("corresponding") else '')
-    return f'''<article class="paper" tabindex="-1" id="{p['id']}" data-year="{p['year']}" data-kind="{label}" data-search="{esc(p.get("doi",""))} {esc(p.get("abbr",""))} {esc(p.get("highlight",""))} {esc(p.get("alias",""))}">
-      <h3><a href="{main}">{title}</a></h3><p class="authors">{author}{role}</p>
+    name=esc(person['name'])
+    notes=[note for key,note in [('co_first','co-first author'),('corresponding','corresponding author')] if p[key]]
+    note=' ('+', '.join(notes)+')' if notes else ''
+    author=esc(p['names']).replace(name,f'<strong>{name}</strong>{note}')
+    return f'''<article class="paper" tabindex="-1" id="{p['id']}" data-year="{p['year']}" data-kind="{label}" data-roles="{' '.join(p['roles'])}" data-search="{esc(p.get("doi",""))} {esc(p.get("abbr",""))} {esc(p.get("highlight",""))} {esc(p.get("alias",""))}">
+      <h3><a href="{main}">{title}</a></h3><p class="authors">{author}</p>
       <p class="venue">{venue} · {p['year']}{version}</p><div class="actions">{paper_actions(p)}</div></article>'''
 def publications():
     years=sorted({p['year'] for p in papers.values()},reverse=True)
@@ -211,6 +223,12 @@ def publications():
       <label>{icon("search")}<input type="search" aria-label="Search publications" placeholder="Title, author, venue or DOI"></label>
       <select aria-label="Year" name="year"><option value="">All years</option>{''.join('<option>'+y+'</option>' for y in years)}</select>
       <select aria-label="Publication type" name="kind"><option value="">All types</option><option>Journal</option><option>Conference</option></select>
+      <select aria-label="Author role" name="authorship">
+        <option value="">All author roles</option>
+        <option value="first">First or co-first author</option>
+        <option value="corresponding">Corresponding author</option>
+        <option value="other">Other co-author</option>
+      </select>
       <button type="reset">Reset</button></form>
       <p id="count" aria-live="polite"></p>'''
     items=''.join(f'''<section class="year-group"><h2>{y}</h2><div>{''.join(citation(p) for p in papers.values() if p["year"]==y)}</div></section>''' for y in years)

@@ -193,16 +193,22 @@ h3 a{color:inherit}
 .cvlinks{margin-top:1.6rem}
 .solid{background:var(--blue);color:var(--bg);padding:.6rem 1.1rem;border-radius:.42rem}
 .solid:hover{color:var(--bg)}
-.filters{gap:.8rem;flex-wrap:wrap}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:.65rem}
 .filters label,.filters select,.filters button{display:flex;gap:.7rem;border:1px solid var(--line);height:46px;padding:0 1rem;align-items:center;border-radius:7px;background-color:var(--bg)}
-.filters label{flex:1;min-width:min(100%,290px)}
+.filters label,.filters select{min-width:0}
 .filters input{width:100%;min-width:0}
+.filters input::placeholder{color:var(--muted);opacity:1}
 .filters select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 7 6 6 6-6' stroke='%23778ca6' fill='none' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - .8rem) center;background-repeat:no-repeat;background-size:1rem;padding-right:2.2rem}
+.filters button{justify-content:center}
 .filters button:hover{background:var(--sky)}
+@media(max-width:1020px){
+  .filters{grid-template-columns:1fr 1.2fr 1.85fr auto}
+  .filters label{grid-column:1/-1}
+}
 #count{min-height:1.6rem;margin:1rem 0;color:var(--muted);font-size:.93rem}
 .year-group{grid-template-columns:15% 1fr;padding:1.9rem 0}
 .year-group>div{min-width:0}
-.paper+.paper{padding-top:1.6rem;margin-top:1.6rem;border-top:1px solid var(--line)}
+.paper:not([hidden])~.paper{padding-top:1.6rem;margin-top:1.6rem;border-top:1px solid var(--line)}
 .paper h3{font-size:1.26rem}
 .venue{font-style:italic;color:var(--body)}
 .actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.85rem}
@@ -229,7 +235,7 @@ h3 a{color:inherit}
 .copy.done .check{display:block}
 .paper{position:relative;scroll-margin-top:1.5rem}
 .paper:target:before,.paper.landing:before{content:"";position:absolute;top:0;bottom:0;left:-1rem;width:3px;background:var(--blue);border-radius:8px}
-.paper+.paper:target:before,.paper+.paper.landing:before{top:1.6rem}
+.paper:not([hidden])~.paper:is(:target,.landing):before{top:1.6rem}
 .paper:focus{outline:none}
 @media(max-width:680px){
   .tool{width:2.62rem;height:2.62rem}
@@ -333,8 +339,9 @@ nav [aria-current]{font-weight:700}
 .inner h1{font-size:2.35rem;line-height:1.12;margin-bottom:1.65rem}
 .paper h3{font-size:1.12rem}
 .year-group h2{margin-bottom:.7rem}
-.filters{gap:.5rem}
-.filters label{flex:0 0 100%;width:100%}
+.filters{grid-template-columns:45% minmax(0,1fr) max(4.2rem,22%);gap:.5rem}
+.filters select[name="kind"]{grid-column:2/-1}
+.filters select[name="authorship"]{grid-column:1/3}
 .filters select,.filters button{padding-left:.6rem;font-size:.91rem}
 .filters button{padding:0 .66rem}
 }

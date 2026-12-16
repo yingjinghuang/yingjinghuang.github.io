@@ -104,12 +104,19 @@ for p,article in zip(highlights,home.split('<article class="mini">')[1:]):
         assert paper['website'].startswith('https://') and 'href="'+escape(paper['website'])+'"' in article
     else:
         assert 'href="publications/index.html#'+paper['id']+'"' in article
+role_options=pub.split('name="authorship">',1)[1].split('</select>',1)[0]
+assert re.findall(r'<option value="([^"]*)"',role_options)==['','first','corresponding','other']
 seen=set()
 for paper in papers.values():
     key=paper.get('doi',paper['title']).casefold()
     assert key not in seen,key
     seen.add(key)
     citation=pub.split(f'id="{paper["id"]}"',1)[1].split('</article>')[0]
+    roles=re.search(r'data-roles="([^"]+)"',citation)[1].split()
+    first=paper['names'].split(', ')[0]==person['name'] or paper['co_first']
+    assert ('first' in roles)==first and ('corresponding' in roles)==paper['corresponding']
+    assert ('other' in roles)==(not first and not paper['corresponding'])
+    assert not re.search(r'^\s*(co_first|corresponding)\s*=',paper['bib'],flags=re.M)
     if paper.get('pdf'):
         assert paper['pdf'].startswith('https://')
         pdf_links=re.findall(r'<a [^>]*aria-label="Open PDF"[^>]*href="([^"]+)"',citation)

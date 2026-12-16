@@ -43,20 +43,27 @@ function initPapers(){
   const terms=entries.map(a=>fold(a.dataset.search+' '+['h3','.authors','.venue'].map(s=>one(s,a).textContent).join(' ')));
   function filter(){
     const words=fold(one('input',form).value.trim()).split(/\s+/);
-    const {year,kind}=form.elements;
+    const {year,kind,authorship}=form.elements;
+    const role=authorship.value;
     let count=0;
     entries.forEach((p,i)=>{
-      p.hidden=Boolean(year.value&&p.dataset.year!==year.value || kind.value&&p.dataset.kind!==kind.value || !words.every(w=>terms[i].includes(w)));
+      p.hidden=Boolean(
+        (year.value && p.dataset.year!==year.value) ||
+        (kind.value && p.dataset.kind!==kind.value) ||
+        (role && !p.dataset.roles.split(' ').includes(role)) ||
+        !words.every(w=>terms[i].includes(w))
+      );
       if(!p.hidden)count++;
     });
     all('.year-group').forEach(g=>g.hidden=!one('.paper:not([hidden])',g));
     one('#count').textContent=count?count+' publication'+(count===1?'':'s'):'No publications match. Try another term or reset the filters.';
-    one('#patents').hidden=count!==entries.length || Boolean(one('input',form).value.trim());
+    one('#patents').hidden=Boolean(year.value || kind.value || role || one('input',form).value.trim());
   }
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('input',filter);
   form.addEventListener('change',filter);
-  form.addEventListener('reset',()=>queueMicrotask(filter));
+  // A native reset restores the controls after the reset event has fired.
+  form.addEventListener('reset',()=>setTimeout(filter,0));
   filter();
   all('details.pop').forEach(panel=>{
     panel.addEventListener('toggle',()=>{
