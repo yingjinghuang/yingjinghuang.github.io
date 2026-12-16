@@ -125,7 +125,7 @@ h3 a{color:inherit}
 .award p{color:var(--muted);font-size:.96rem}
 .award .links{margin-top:.3rem}
 .award .emblem,.activity:not(.institution) .emblem{width:100%;aspect-ratio:1;border-radius:50%;background:var(--sky);color:var(--blue)}
-.award .icon,.activity .icon{width:1.52rem;height:1.52rem;stroke-width:1.6}
+.award .icon,.activity .emblem .icon{width:1.52rem;height:1.52rem;stroke-width:1.6}
 .award.fellowship .emblem,.activity:is(.slides,.supervision) .emblem{color:#17665f;background:#e6f4f0}
 .award.distinction .emblem,.activity.poster .emblem{color:#966017;background:#fff3dd}
 .dark .award.fellowship .emblem,.dark .activity:is(.slides,.supervision) .emblem{color:#93ded2;background:#163939}
@@ -311,7 +311,9 @@ nav [aria-current]{font-weight:700}
 .record-text p{font-size:.94rem}
 .service{grid-template-columns:3.25rem minmax(0,1fr)}
 .award,.activity{grid-template-columns:2.55rem minmax(0,1fr)}
-.award .icon,.activity .icon{width:1.32rem;height:1.32rem}
+.award .icon,.activity .emblem .icon{width:1.32rem;height:1.32rem}
+.activity .tool{width:2.75rem;height:2.75rem}
+.activity .actions>a.tool::after{left:0;right:auto;transform:none}
 .activity{column-gap:.8rem}
 .grant{padding:1.25rem 0}
 .grant-funder{gap:.85rem}

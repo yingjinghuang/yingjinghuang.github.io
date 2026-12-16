@@ -21,6 +21,8 @@ pages=dict(home="Home",publications="Publications",grants="Grants",teaching="Tea
 main_nav=('home','publications','grants','teaching','talks','news')
 more_nav=('experiences','awards','services')
 icons={
+"video":'<circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke-width="1.25"/>',
+"publication":'<path d="M12 6.5C9 4.5 5.5 4 2 4.7v14c3.5-.7 7-.2 10 1.8 3-2 6.5-2.5 10-1.8v-14c-3.5-.7-7-.2-10 1.8Zm0 0v14"/>',
 "microphone":'<rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 10v1.5a7 7 0 0 0 14 0V10M12 18.5V22m-4 0h8"/>',
 "webinar":'<rect x="2" y="3" width="20" height="15" rx="2"/><path d="m10 7 5.5 3.5L10 14zM12 18v3m-4 0h8"/>',
 "travel":'<path d="M21 3c-1-1-3-.4-4.3.9l-4.5 4.5-8.1-1.6-1.6 1.6 6.7 3.2-3.8 4.6-2.6.1-1.1 1.1 3.1 1.8 1.8 3.1 1.1-1.1.1-2.6 4.6-3.8 3.2 6.7 1.6-1.6-1.6-8.1 4.5-4.5C21.4 6 22 4 21 3Z"/>',
@@ -243,25 +245,30 @@ def teaching():
     students=''.join(illustrated_entry('activity supervision',icon('scholarship'),
                      x['term'],x['name'],x['degree'],x['role']) for x in data('supervision'))
     return '<h2>Courses</h2>'+courses+'<h2>Student supervision</h2>'+students
+def talk_actions(event):
+    controls=[control(item.get('icon','website'),item['linkname'],url=item['link'])
+              for item in event.get('linkitems',[])]
+    for kind in ('slides','poster'):
+        if kind in event:controls.append(control(kind,'Open '+kind+' (PDF)',url=event[kind]))
+    if 'publication' in event:
+        controls.append(control('publication','View publication',url=event['publication']))
+    return '<div class="actions">'+''.join(controls)+'</div>' if controls else ''
 def talks():
     def item(event,group_icon):
         symbol=event.get('icon',group_icon)
-        urls={i['linkname']:i['link'] for i in event.get('linkitems',[])}
-        for kind in ('slides','poster'):
-            if kind in event:urls[kind.title()+' (PDF)']=event[kind]
-        if 'publication' in event:urls['Publication']=event['publication']
         return illustrated_entry('activity '+symbol,icon(symbol),event['description'][0],
-                                 event['title'],event['institution'],esc(event['location']),urls)
+                                 event['title'],event['institution'],esc(event['location']),
+                                 actions=talk_actions(event))
     return ''.join('<h2>'+esc(g['title'])+'</h2>'+''.join(item(x,g['icon']) for x in g['contents']) for g in talk_groups)
 def mark(filename,box=(60,56)):
     src='assets/img/marks/'+filename
     return f'<img {image_attrs(out/src,*box)} src="{esc(src)}" alt="" decoding="async">'
-def illustrated_entry(style, image, when, title, description, detail='', urls=None):
+def illustrated_entry(style, image, when, title, description, detail='', urls=None, *, actions=''):
     detail_html=f'<p class="minor">{detail}</p>' if detail else ''
     return f'''<article class="record {style}">
       <div class="emblem" aria-hidden="true">{image}</div>
       <span class="date">{esc(when)}</span>
-      <div class="record-text"><h3>{esc(title)}</h3><p>{esc(description)}</p>{detail_html}{links(urls)}</div>
+      <div class="record-text"><h3>{esc(title)}</h3><p>{esc(description)}</p>{detail_html}{links(urls)}{actions}</div>
     </article>'''
 def background(x,compact=False):
     if compact:

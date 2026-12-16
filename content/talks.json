@@ -37,7 +37,8 @@
         "linkitems": [
           {
             "link": "https://www.bilibili.com/video/BV1WjtbzGENB?vd_source=22cad47cf5eb1010df24167bf3539023&p=2&spm_id_from=333.788.videopod.episodes",
-            "linkname": "Video (in Chinese)"
+            "linkname": "Video (in Chinese)",
+            "icon": "video"
           }
         ]
       },
@@ -54,7 +55,8 @@
         "linkitems": [
           {
             "link": "https://www.bilibili.com/video/BV1qatJzgEyu",
-            "linkname": "Video (in Chinese)"
+            "linkname": "Video (in Chinese)",
+            "icon": "video"
           }
         ]
       }

@@ -150,7 +150,7 @@ entries=activities('talks')
 assert len(entries)==len(events)
 for (event,symbol),entry in zip(events,entries):
     assert f'class="icon {symbol}"' in entry and escape(event['institution']) in entry
-    assert all(f'href="{escape(item["link"])}"' in entry for item in event.get('linkitems',[]))
+    expected=[(item['link'],item.get('icon','website'),item['linkname']) for item in event.get('linkitems',[])]
     key=event.get('paper')
     if key:
         assert escape(event.get('title',papers[key]['title'])) in entry
@@ -160,11 +160,17 @@ for (event,symbol),entry in zip(events,entries):
         if kind not in event:continue
         url=event[kind]
         assert url.startswith('https://')
-        assert f'href="{escape(url)}">{kind.title()} (PDF)</a>' in entry
+        expected.append((url,kind,f'Open {kind} (PDF)'))
         if key:
             assert url!=papers[key].get('pdf')
             assert f'aria-label="Open {kind} (PDF)"' in citation
             assert f'href="{escape(url)}"' in citation
+    if key:expected.append((f'../publications/index.html#{key}','publication','View publication'))
+    assert entry.count('<a ')==len(expected)
+    assert ('class="actions"' in entry)==bool(expected)
+    for url,icon,label in expected:
+        button=f'<a class="tool" aria-label="{escape(label)}" data-hint="{escape(label)}" href="{escape(url)}">'
+        assert button+f'<svg class="icon {icon}"' in entry,(event['institution'],label)
 assert all('finding =' not in p['bib'] and 'highlight =' not in p['bib'] for p in papers.values())
 assert all('assets/img/compass.svg' in f.read_text(encoding="utf-8") for f in docs if f.name=='index.html')
 assert all(p['id'] in docs[(out/'publications/index.html').resolve()].ids for p in papers.values())
