@@ -1,0 +1,40 @@
+[
+  {
+    "term": "Winter 2026",
+    "name": "Geo-Data and Geo-Data Management",
+    "role": "Lecturer",
+    "institution": "University of Vienna",
+    "links": {
+      "Course Page": "https://yingjinghuang.github.io/Geo-Data-and-Geo-Data-Management/",
+      "University Catalog": "https://ufind.univie.ac.at/en/course.html?lv=290700&semester=2026W"
+    }
+  },
+  {
+    "term": "Winter 2026",
+    "name": "Geographic Information Retrieval",
+    "role": "Lead lecturer · with <a href=\"https://ufind.univie.ac.at/en/person.html?id=1004103\">Zilong Liu</a> · Two groups",
+    "institution": "University of Vienna",
+    "links": {
+      "Course Page": "https://yingjinghuang.github.io/Geographic-Information-Retrieval/",
+      "u:find · Tuesday group": "https://ufind.univie.ac.at/en/course.html?lv=290753&semester=2026W",
+      "u:find · Friday group": "https://ufind.univie.ac.at/en/course.html?lv=290705&semester=2026W"
+    }
+  },
+  {
+    "term": "Summer 2026",
+    "name": "Conceptual Modelling and Programming",
+    "role": "Lecturer",
+    "institution": "University of Vienna",
+    "links": {
+      "Course Page": "https://yingjinghuang.github.io/290701-Conceptual-Modelling-and-Programming/",
+      "University Catalog": "https://ufind.univie.ac.at/en/course.html?lv=290701&semester=2026S"
+    }
+  },
+  {
+    "term": "Spring 2025",
+    "name": "Spatial Analysis and GIS Applications",
+    "role": "Teaching Assistant · with <a href=\"https://scholar.google.com/citations?user=dc1TzLoAAAAJ\">Prof. Fan Zhang</a>",
+    "institution": "Peking University",
+    "links": {}
+  }
+]

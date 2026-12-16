@@ -1,0 +1,22 @@
+{
+  "name": "Yingjing Huang",
+  "chinese": "黄颖菁",
+  "role": "University Assistant (Postdoc)",
+  "institution": "University of Vienna",
+  "institutionURL": "https://www.univie.ac.at/en/",
+  "email": "yingjing.huang@univie.ac.at",
+  "links": {
+    "Google Scholar": "https://scholar.google.com/citations?user=csRWjXUAAAAJ",
+    "GitHub": "https://github.com/yingjinghuang",
+    "ORCID": "https://orcid.org/0000-0002-8772-1403",
+    "LinkedIn": "https://www.linkedin.com/in/yingjinghuang/",
+    "ResearchGate": "https://www.researchgate.net/profile/Yingjing-Huang"
+  },
+  "description": "I study how people see and experience cities. I use street view and satellite imagery to measure urban environments and test how well GeoAI models capture differences between places.",
+  "introduction": [
+    "Hi, I am {name} ({chinese}). 👋 I am a University Assistant Postdoc at the [Department of Geography and Regional Research](https://geographie.univie.ac.at/en/), [University of Vienna](https://www.univie.ac.at/), where I work with [Prof. Krzysztof Janowicz](https://ufind.univie.ac.at/de/person.html?id=1001662).",
+    "My research lies at the intersection of **GIScience, GeoAI, and computer vision**. I develop methods that use street-level and satellite imagery to measure and understand urban environments at scale. More broadly, I am interested in how spatial representations, foundation models, and multimodal AI can support reliable, interpretable, and geographically grounded analyses of cities.",
+    "My current work spans **urban visual intelligence, spatial representation learning, GeoAI reproducibility, and the evaluation of geographic alignment in AI systems**. Across these topics, I am particularly interested in connecting advances in machine learning with meaningful geographic questions and socially relevant urban applications.",
+    "Before joining the University of Vienna, I received my Ph.D. in Geographic Information Science from [Peking University](https://www.pku.edu.cn/), advised by Prof. Lun Wu (邬伦), [Prof. Yu Liu (刘瑜)](https://scholar.google.com/citations?user=Xh_lRY4AAAAJ&hl=en), and [Prof. Fan Zhang (张帆)](https://scholar.google.com/citations?user=dc1TzLoAAAAJ&hl=en). During my doctoral studies, I spent a year as a visiting researcher at the [MIT Senseable City Lab](https://senseable.mit.edu/). I previously received my B.S. and M.S. degrees from [Wuhan University](https://www.whu.edu.cn/) under the supervision of [Prof. Teng Fei (费腾)](https://only4john.github.io/)."
+  ]
+}

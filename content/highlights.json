@@ -1,0 +1,28 @@
+[
+  {
+    "paper": "li2026learning",
+    "highlight": "Task-specific street view representations",
+    "artwork": "spacetime.svg",
+    "finding": "We used coordinates and timestamps to pair street views for contrastive learning. The best pairs for place recognition showed the same location on different dates. For predicting socioeconomic conditions, the best pairs showed nearby locations during the same period."
+  },
+  {
+    "paper": "huang2026multiscale",
+    "short_venue": "ACM SIGSPATIAL",
+    "link_to_site": true,
+    "highlight": "Reproducibility across spatial scales",
+    "artwork": "scales.svg",
+    "finding": "When we retrained urban perception models with different random seeds, average scores changed little across the full dataset, yet predictions for individual street views varied widely. We recommend reporting this variation at each spatial scale so users can judge whether a model is reliable enough for their task."
+  },
+  {
+    "paper": "huang2025no",
+    "highlight": "No True Greenery",
+    "artwork": "greenery.svg",
+    "finding": "Satellites can miss vegetation beneath tree canopies, while street cameras can miss gardens behind walls. Neither view provides a universal ground truth for urban greenery. We recommend choosing or combining the two views based on whether the goal is to measure vegetation cover, what pedestrians see, or both."
+  },
+  {
+    "paper": "huang2023comprehensive",
+    "highlight": "Vision-LSTM",
+    "artwork": "vision.svg",
+    "finding": "How can we compare areas when some have far more street view images than others? Vision-LSTM learns how views within an area relate to one another and combines them into a single vector. Every street or grid cell gets a representation of the same length, regardless of image count."
+  }
+]

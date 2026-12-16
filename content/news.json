@@ -1,0 +1,137 @@
+[
+  {
+    "id": "announcement_21",
+    "date": "2026-12-16",
+    "title": "",
+    "text": "Our new paper, <strong><a href=\"https://www.sciencedirect.com/science/article/pii/S0264275126011583\">“Measuring residential visual quality from indoor and outdoor perspectives”</a></strong>, is now available online in <strong>Cities</strong>!",
+    "summary": "Our new paper on <a href=\"https://doi.org/10.1016/j.cities.2026.107925\">indoor and outdoor residential visual quality</a> is out in <em>Cities</em>!",
+    "emoji": "🎉"
+  },
+  {
+    "id": "announcement_19",
+    "date": "2026-10-12",
+    "title": "",
+    "text": "Great news! I've received a <strong><a href=\"https://sigspatial2026.sigspatial.org/travel-grant.html\">Travel Award for ACM SIGSPATIAL 2026</a></strong>! 🎉 Looking forward to presenting our work, catching up with old friends, and meeting new faces in the GIScience community. See you at SIGSPATIAL!",
+    "summary": "I received a <a href=\"https://sigspatial2026.sigspatial.org/travel-grant.html\">Travel Award for ACM SIGSPATIAL 2026</a>! 🎉 See you at SIGSPATIAL!",
+    "emoji": "✈️"
+  },
+  {
+    "id": "announcement_17",
+    "date": "2026-07-16",
+    "title": "",
+    "text": "Our perspective article on <a href=\"https://doi.org/10.1016/j.scib.2026.07.078\">\"Advancing urban sustainability with visual intelligence\"</a> was accepted by <em>Science Bulletin</em>! 🎉🎉",
+    "summary": "Our perspective on <a href=\"https://doi.org/10.1016/j.scib.2026.07.078\">advancing urban sustainability with visual intelligence</a> was accepted by <em>Science Bulletin</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_15",
+    "date": "2026-04-26",
+    "title": "Call for Papers: Special Issue on GeoAI for Urban Sustainability (TUS)",
+    "text": "I am pleased to announce a special issue in <em>Transactions in Urban Data Science and Technology</em> on the theme of <strong>Geospatial Artificial Intelligence for Urban Sustainability</strong>.\n\nCities represent the primary arena for human social activity and currently face escalating sustainability challenges. We invite research contributions that use GeoAI, remote sensing, or IoT data to inform urban sustainability decisions.\n\n<strong>Topics of interest</strong> include but are not limited to:\n\n- GeoAI methodological advances\n- Deep learning based simulation\n- Urban digital twins\n- Multi scenario sustainability forecasting\n- Spatial assessment toward the UN Sustainable Development Goals (SDGs)\n\nI am honored to serve as a guest editor alongside Song Gao, Zhiyong Zhou, and Ce Hou.\n\n- ⏰ <strong>Submission deadline:</strong> September 30, 2026\n- 👉 <a href=\"https://journals.sagepub.com/page/tus/calls-for-papers/geospatial-artificial-intelligence-for-urban-sustainability\">Full details and submission</a>",
+    "image": "tus_geoai_urban_sustainability_cfp.jpg",
+    "summary": "I’m guest editing a <a href=\"@news/announcement_15\">special issue on GeoAI for urban sustainability</a> with Song Gao, Zhiyong Zhou and Ce Hou!",
+    "emoji": "📢"
+  },
+  {
+    "id": "announcement_14",
+    "date": "2026-04-25",
+    "title": "Deadline Extended: Geography According to Foundation Models @ AGILE 2026",
+    "text": "The submission deadline for the <a href=\"https://stko-lab.github.io/agile2026-geofm/\">1st International Workshop on Geography According to Foundation Models (GeoFM 2026)</a> has been officially extended.\n\nIf you are working on late-breaking results or conceptual papers on GeoAI ethics and foundation models, this is your chance to join us in Tartu. We are looking for short papers of 4 to 6 pages using the CEURART template.\n\n- 📅 <strong>New submission deadline:</strong> May 8, 2026\n- 📅 <strong>Workshop date:</strong> June 16, 2026, Tartu, Estonia\n- 👉 <a href=\"https://stko-lab.github.io/agile2026-geofm/\">Workshop website and submission details</a>",
+    "image": "agile2026_geofm_poster_extended.png",
+    "emoji": "⏰"
+  },
+  {
+    "id": "announcement_13",
+    "date": "2026-04-10",
+    "title": "",
+    "text": "I will present a poster at <a href=\"https://www.egu26.eu\">EGU General Assembly 2026</a> in Vienna, Austria (May 4, 2026). See you at Hall X5, board X5.176! 👋",
+    "emoji": "🗺️"
+  },
+  {
+    "id": "announcement_12",
+    "date": "2026-04-08",
+    "title": "Call for Papers: Geography According to Foundation Models @ AGILE 2026",
+    "text": "We are thrilled to share the Call for Papers for the <a href=\"https://stko-lab.github.io/agile2026-geofm/\">Geography According to Foundation Models</a> workshop at AGILE 2026!\n\nWithin just a few years, AI ethics has moved from the periphery to being among the most central and urgent topics in research. Yet, there are very few events that discuss ethical issues of GeoAI as their main objective. At AGILE 2026, this workshop aims to bring together work on GeoAI and Geo foundation models and ethics with issues of representation.\n\nWe welcome short papers ranging 4 to 6 pages on late breaking results and conceptual papers and experiments describing how AI represents and potentially shapes geography.\n\n- 📅 <strong>Submission deadline:</strong> April 29, 2026\n- 📅 <strong>Notification to authors:</strong> May 15, 2026\n- 📅 <strong>Workshop date:</strong> June 16, 2026, Tartu, Estonia\n\nMore details on our <a href=\"https://stko-lab.github.io/agile2026-geofm/\">website</a>.",
+    "image": "agile2026_geofm_poster.jpg",
+    "emoji": "📢"
+  },
+  {
+    "id": "announcement_11",
+    "date": "2026-03-01",
+    "title": "",
+    "text": "I started my position as a University Assistant Postdoc at the <a href=\"https://www.univie.ac.at/\">University of Vienna</a>! 🎉🎉",
+    "emoji": "🏛️"
+  },
+  {
+    "id": "announcement_9",
+    "date": "2025-12-14",
+    "title": "",
+    "text": "Our paper on <a href=\"https://www.sciencedirect.com/science/article/pii/S0198971525001462\">\"Learning street view representations based on a spatiotemporal contrastive learning framework\"</a> was accepted by <em>Computers, Environment and Urban Systems</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_8",
+    "date": "2025-11-05",
+    "title": "",
+    "text": "I am honored to receive the DAAD AI-Net Postdoc Fellowship! 😁😁",
+    "emoji": "🏆"
+  },
+  {
+    "id": "announcement_10",
+    "date": "2025-09-17",
+    "title": "",
+    "text": "Our paper on <a href=\"https://www.tandfonline.com/doi/full/10.1080/19475683.2025.2552157\">\"Representation learning for geospatial data\"</a> was accepted by <em>Annals of GIS</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_7",
+    "date": "2025-06-19",
+    "title": "",
+    "text": "Our paper on <a href=\"https://www.sciencedirect.com/science/article/pii/S0264275125004974\">\"Measuring Urban Physical Environments Using Image Deep Features: A Case Study\"</a> was accepted by <em>Cities</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_6",
+    "date": "2025-05-20",
+    "title": "I successfully defended my PhD thesis!",
+    "text": "I am thrilled to share that I have successfully defended my PhD thesis! It has been an incredible journey of research, learning, and growth. I'm immensely grateful to my advisors, committee members, colleagues, friends, and family for their unwavering support throughout this process.\n\nI'm excited for what the future holds and looking forward to the next chapter! 😁😁",
+    "image": "2025thesis_defense.jpg",
+    "emoji": "🎓"
+  },
+  {
+    "id": "announcement_5",
+    "date": "2025-04-17",
+    "title": "",
+    "text": "Our paper on <a href=\"http://ch.whu.edu.cn/article/doi/10.13203/j.whugis20240472\">\"Intelligent Computational Representation of Urban Imagery\"</a> (in Chinese) was accepted by <em>Geomatics and Information Science of Wuhan University</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_4",
+    "date": "2024-12-02",
+    "title": "",
+    "text": "Our paper on <a href=\"https://www.sciencedirect.com/science/article/pii/S036013232401237X\">“No ‘true’ greenery: Deciphering the bias of satellite and street view imagery in urban greenery measurement”</a> was accepted by <em>Building and Environment</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_3",
+    "date": "2024-04-18",
+    "title": "Presentation on 2024 AAG Annual Meeting",
+    "text": "I presented our paper <a href=\"https://www.sciencedirect.com/science/article/pii/S0198971523001060\">\"Comprehensive urban space representation with varying numbers of street-level images\"</a> at the <a href=\"https://www.aag.org/events/aag2024/\">2024 AAG Annual Meeting</a>, Hawaii, US.",
+    "image": "aag2024.jpg",
+    "emoji": "🎤"
+  },
+  {
+    "id": "announcement_1",
+    "date": "2023-09-23",
+    "title": "",
+    "text": "Our paper on <a href=\"https://www.sciencedirect.com/science/article/pii/S0198971523001060\">\"Comprehensive urban space representation with varying numbers of street-level images\"</a> was accepted by <em>Computers, Environment and Urban Systems</em>! 🎉🎉",
+    "emoji": "📄"
+  },
+  {
+    "id": "announcement_2",
+    "date": "2023-01-06",
+    "title": "",
+    "text": "I am starting my visit at the MIT Senseable City Lab as a visiting Ph.D. student! 🎓",
+    "emoji": "✈️"
+  }
+]

@@ -1,0 +1,112 @@
+"""Check all internal pages, IDs, assets, and research highlights. No network access."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+from collections import Counter
+import re
+from generate import live_doi, legacy_news_links, out, pages, papers, highlights, news, data, person, introduction
+from html import escape
+class Scan(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids=[]
+        self.refs=[]
+        self.h1=0
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if 'id' in attrs:self.ids.append(attrs['id'])
+        if tag=='h1':self.h1+=1
+        for key in ('href','src'):
+            if key in attrs:
+                value=attrs[key]
+                if not urlsplit(value).scheme:self.refs.append(value)
+        if tag=='img':assert 'alt' in attrs
+docs={}
+legacy=dict(legacy_news_links())
+for f in out.rglob('*.html'):
+    tree=Scan()
+    source=f.read_text(encoding="utf-8")
+    tree.feed(source)
+    if f.relative_to(out).as_posix() in legacy:
+        target=legacy[f.relative_to(out).as_posix()]
+        assert tree.refs==[target] and ('content="0;url='+escape(target)+'"') in source
+    assert tree.h1==1,f
+    assert len(set(tree.ids))==len(tree.ids), (f,Counter(tree.ids))
+    assert '@home' not in source and 'href="@' not in source
+    docs[f.resolve()]=tree
+assert len(docs)==len(pages)+1+len(legacy)+sum(bool(n.get('title')) for n in news)
+for f,doc in docs.items():
+    for link in doc.refs:
+        ref=urlsplit(link)
+        target=((out/ref.path.lstrip('/')) if ref.path.startswith('/') else (f.parent/ref.path)).resolve() if ref.path else f
+        if target.is_dir():target=target/'index.html'
+        assert target.is_relative_to(out) and target.is_file(), (f,link)
+        if ref.fragment:assert ref.fragment in docs[target].ids,(f,link)
+for css in out.rglob('*.css'):
+    for path in re.findall(r'url\(([^)]+)\)',css.read_text()):
+        if 'data:' not in path:assert (css.parent/path).is_file()
+home=(out/'index.html').read_text(encoding="utf-8")
+pub=(out/'publications/index.html').read_text(encoding="utf-8")
+assert 'href="projects/' not in home and not (out/'projects/index.html').exists()
+assert home.count('class="mini"')==len(highlights)
+assert home.index('id="latest-news"') < home.index('id="highlights"')
+assert len({p['link'] for p in highlights})==len(highlights)
+for p,article in zip(highlights,home.split('<article class="mini">')[1:]):
+    article=article.split('</article>')[0]
+    assert p.get('finding') and (out/'assets/img'/p['artwork']).is_file()
+    assert escape(p['highlight']) in article and escape(p['finding']) in article
+    assert re.fullmatch(r'\d{4}',p['year']) and p['title'].strip() and p['venue'].strip()
+    full_title='<cite>'+escape(p['title'])+'</cite>'
+    source='<p>'+escape(p['venue'])+' · '+p['year']+'</p>'
+    assert article.index('</h3>') < article.index(full_title) < article.index(source) < article.index('class="finding"')
+    paper=papers[p['paper']]
+    assert p['title']==paper['title'] and p['year']==paper['year']
+    assert p['venue']==p.get('short_venue',paper['venue'])
+    if p.get('link_to_site'):
+        assert paper['website'].startswith('https://') and 'href="'+escape(paper['website'])+'"' in article
+    else:
+        assert 'href="publications/index.html#'+paper['id']+'"' in article
+seen=set()
+for paper in papers.values():
+    key=paper.get('doi',paper['title']).casefold()
+    assert key not in seen,key
+    seen.add(key)
+    if paper.get('version'):
+        assert paper['kind']=='Conference' and paper['version'] in ('Conference version','Workshop version')
+        assert paper['pdf'].startswith('https://') and paper['pdf']==paper['url']
+        assert 'href="https://doi.org/'+paper.get('doi','-')+'"' not in pub
+    assert not re.search(r'^\s*(alias|version|pdf|abbr|code|website|dataset)\s*=',paper['bib'],flags=re.M)
+for action in re.findall(r'<(?:a|button|summary) [^>]*class="tool[^"]*"[^>]*>',pub):
+    assert 'aria-label=' in action and 'data-hint=' in action
+assert pub.count('aria-label="BibTeX"')==len(papers)
+assert pub.count('aria-label="Open DOI"')==sum(bool(live_doi(p)) for p in papers.values())
+assert all('finding =' not in p['bib'] and 'highlight =' not in p['bib'] for p in papers.values())
+assert all('assets/img/compass.svg' in f.read_text(encoding="utf-8") for f in docs if f.name=='index.html')
+assert all(p['id'] in docs[(out/'publications/index.html').resolve()].ids for p in papers.values())
+assert introduction() in home and introduction().count("<p>")==len(person["introduction"])
+assert person["chinese"] in introduction()
+assert all(x not in introduction() for x in ('**','](', '{name}', '{chinese}'))
+journals = [j for group in data('services') for j in group.get('journals',[])]
+service = (out/'services/index.html').read_text(encoding="utf-8")
+assert len({j['cover'] for j in journals}) == len(journals)
+assert service.count('assets/img/journals/') == len(journals)
+for j in journals:
+    assert j["url"].startswith("https://") and j["coverSource"].startswith("https://")
+    assert escape(j['name']) in service and escape(j['url']) in service
+    assert (out/'assets/img/journals'/j['cover']).read_bytes()[8:12]==b'WEBP'
+for page in docs:
+    if page.relative_to(out).as_posix() in legacy:continue
+    footer_html=page.read_text(encoding="utf-8").split('<footer>')[1].split('</footer>')[0]
+    assert '<a ' not in footer_html and '©' in footer_html
+contact=home.split('<div class="contact">')[1].split('</div>')[0]
+for name in ['Email','Google Scholar','GitHub','ORCID','LinkedIn']:
+    assert contact.count('aria-label="'+name+'"')==1
+assert contact.count('<a ')==5
+archive=(out/'news/index.html').read_text(encoding="utf-8")
+for i,n in enumerate(news):
+    if not n.get('emoji'): continue
+    story=archive.split('id="'+n['id']+'"')[1].split('</article>')[0]
+    assert n['emoji'] in story
+    if i<4:assert n['emoji'] in home.split('<article class="short">')[i+1].split('</article>')[0]
+print('Verified', len(docs),'pages and',sum(len(p.refs) for p in docs.values()),'local references.')
+

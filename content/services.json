@@ -1,0 +1,182 @@
+[
+  {
+    "title": "Editorial Roles",
+    "entries": [
+      {
+        "role": "Guest Editor",
+        "year": "2026",
+        "title": "Geospatial Artificial Intelligence for Urban Sustainability",
+        "venue": "Transactions in Urban Data, Science, and Technology",
+        "url": "https://journals.sagepub.com/page/tus/calls-for-papers/geospatial-artificial-intelligence-for-urban-sustainability"
+      }
+    ]
+  },
+  {
+    "title": "Conference & Workshop Organization",
+    "entries": [
+      {
+        "role": "Co-organizer",
+        "date": "Jun. 2026",
+        "title": "1st International Workshop on Geography According to Foundation Models",
+        "venue": "AGILE 2026",
+        "location": "Tartu, Estonia",
+        "url": "https://stko-lab.github.io/agile2026-geofm/"
+      }
+    ]
+  },
+  {
+    "title": "Journal Reviewing",
+    "journals": [
+      {
+        "name": "ISPRS Journal of Photogrammetry and Remote Sensing",
+        "url": "https://www.sciencedirect.com/journal/isprs-journal-of-photogrammetry-and-remote-sensing",
+        "cover": "isprs.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X09242716.jpg"
+      },
+      {
+        "name": "International Journal of Geographical Information Science",
+        "url": "https://www.tandfonline.com/journals/tgis20",
+        "cover": "ijgis.webp",
+        "coverSource": "https://covers.tandf.co.uk/covers/TGIS_MR.jpg"
+      },
+      {
+        "name": "Landscape and Urban Planning",
+        "url": "https://www.sciencedirect.com/journal/landscape-and-urban-planning",
+        "cover": "landscape.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X01692046.jpg"
+      },
+      {
+        "name": "Building and Environment",
+        "url": "https://www.sciencedirect.com/journal/building-and-environment",
+        "cover": "building.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X03601323.jpg"
+      },
+      {
+        "name": "Cities",
+        "url": "https://www.sciencedirect.com/journal/cities",
+        "cover": "cities.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X02642751.jpg"
+      },
+      {
+        "name": "Computers, Environment and Urban Systems",
+        "url": "https://www.sciencedirect.com/journal/computers-environment-and-urban-systems",
+        "cover": "ceus.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X01989715.jpg"
+      },
+      {
+        "name": "Sustainable Cities and Society",
+        "url": "https://www.sciencedirect.com/journal/sustainable-cities-and-society",
+        "cover": "sustainable.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X22106707.jpg"
+      },
+      {
+        "name": "Environment and Planning B: Urban Analytics and City Science",
+        "url": "https://journals.sagepub.com/home/epb",
+        "cover": "epb.webp",
+        "coverSource": "https://www.linkedin.com/posts/urban-analytics-lab_the-deadline-for-submitting-papers-to-our-activity-7281669756447825920-CapP"
+      },
+      {
+        "name": "IEEE Transactions on Human-Machine Systems",
+        "url": "https://www.ieeesmc.org/publications/transactions-on-human-machine-systems/",
+        "cover": "ieee-thms.webp",
+        "coverSource": "https://media-cdn.oss-cn-hangzhou.aliyuncs.com/statics/images/comment_center/cover/journal/9468.jpg"
+      },
+      {
+        "name": "Urban Forestry & Urban Greening",
+        "url": "https://www.sciencedirect.com/journal/urban-forestry-and-urban-greening",
+        "cover": "forestry.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X16188667.jpg"
+      },
+      {
+        "name": "Travel Behaviour and Society",
+        "url": "https://www.sciencedirect.com/journal/travel-behaviour-and-society",
+        "cover": "travel.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X2214367X.jpg"
+      },
+      {
+        "name": "Applied Geography",
+        "url": "https://www.sciencedirect.com/journal/applied-geography",
+        "cover": "applied-geography.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X01436228.jpg"
+      },
+      {
+        "name": "Geography and Sustainability",
+        "url": "https://www.sciencedirect.com/journal/geography-and-sustainability",
+        "cover": "geography-sustainability.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X26666839.jpg"
+      },
+      {
+        "name": "Scientific Reports",
+        "url": "https://www.nature.com/srep/",
+        "cover": "scientific-reports.webp",
+        "coverSource": "https://media.springernature.com/w306/springer-static/cover-hires/journal/41598"
+      },
+      {
+        "name": "PLOS ONE",
+        "url": "https://journals.plos.org/plosone/",
+        "cover": "plos-one.webp",
+        "coverSource": "https://media-cdn.oss-cn-hangzhou.aliyuncs.com/statics/images/comment_center/cover/journal/6775.jpg"
+      },
+      {
+        "name": "Journal of Urban Technology",
+        "url": "https://www.tandfonline.com/journals/cjut20",
+        "cover": "urban-technology.webp",
+        "coverSource": "https://covers.tandf.co.uk/covers/CJUT_MR.jpg"
+      },
+      {
+        "name": "Computational Urban Science",
+        "url": "https://link.springer.com/journal/43762",
+        "cover": "computational-urban-science.webp",
+        "coverSource": "https://media.springernature.com/w306/springer-static/cover-hires/journal/43762"
+      },
+      {
+        "name": "International Journal of Applied Earth Observation and Geoinformation",
+        "url": "https://www.sciencedirect.com/journal/international-journal-of-applied-earth-observation-and-geoinformation",
+        "cover": "earth-observation.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X15698432.jpg"
+      },
+      {
+        "name": "International Journal of Digital Earth",
+        "url": "https://www.tandfonline.com/journals/tjde20",
+        "cover": "digital-earth.webp",
+        "coverSource": "https://covers.tandf.co.uk/covers/TJDE_MR.jpg"
+      },
+      {
+        "name": "Environment International",
+        "url": "https://www.sciencedirect.com/journal/environment-international",
+        "cover": "environment-international.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X01604120.jpg"
+      },
+      {
+        "name": "City and Environment Interactions",
+        "url": "https://www.sciencedirect.com/journal/city-and-environment-interactions",
+        "cover": "city-environment.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X25902520.jpg"
+      },
+      {
+        "name": "International Journal of Disaster Risk Reduction",
+        "url": "https://www.sciencedirect.com/journal/international-journal-of-disaster-risk-reduction",
+        "cover": "disaster-risk.webp",
+        "coverSource": "https://ars.els-cdn.com/content/image/X22124209.jpg"
+      },
+      {
+        "name": "Journal of Asian Architecture and Building Engineering",
+        "url": "https://www.tandfonline.com/journals/tabe20",
+        "cover": "jaabe.webp",
+        "coverSource": "https://covers.tandf.co.uk/covers/TABE_MR.jpg"
+      },
+      {
+        "name": "Geomatics and Information Science of Wuhan University (in Chinese)",
+        "url": "https://ch.whu.edu.cn/",
+        "cover": "whu.webp",
+        "coverSource": "https://ch.whu.edu.cn/catalog/cover/current"
+      },
+      {
+        "name": "Journal of Transportation Engineering and Information (in Chinese)",
+        "url": "https://jtgc.cbpt.cnki.net/portal",
+        "cover": "jtgc.webp",
+        "coverSource": "https://jtgc.cbpt.cnki.net/portal/cover/cjfd/big/jtgc/jtgc202605.jpg"
+      }
+    ]
+  }
+]
