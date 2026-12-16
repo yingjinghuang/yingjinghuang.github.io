@@ -4,34 +4,39 @@
     "role": "University Assistant (Postdoc)",
     "location": "Vienna, Austria",
     "date": "Mar. 2026 – Present",
-    "detail": "Working with <a href=\"https://ufind.univie.ac.at/de/person.html?id=1001662\">Krzysztof Janowicz</a>"
+    "detail": "Working with <a href=\"https://ufind.univie.ac.at/de/person.html?id=1001662\">Krzysztof Janowicz</a>",
+    "logo": "vienna.svg"
   },
   {
     "institution": "MIT Senseable City Lab",
     "role": "Visiting Ph.D. Student",
     "location": "Cambridge, MA, USA",
     "date": "Jan. 2023 – Jan. 2024",
-    "detail": "Advisors: <a href=\"https://scholar.google.com/citations?user=UF2gBtMAAAAJ\">Carlo Ratti</a>, <a href=\"https://scholar.google.com/citations?user=oI9m0yYAAAAJ\">Fábio Duarte</a>, <a href=\"https://scholar.google.com/citations?user=FcRSf0IAAAAJ\">Simone Mora</a>"
+    "detail": "Advisors: <a href=\"https://scholar.google.com/citations?user=UF2gBtMAAAAJ\">Carlo Ratti</a>, <a href=\"https://scholar.google.com/citations?user=oI9m0yYAAAAJ\">Fábio Duarte</a>, <a href=\"https://scholar.google.com/citations?user=FcRSf0IAAAAJ\">Simone Mora</a>",
+    "logo": "mit.svg"
   },
   {
     "institution": "Peking University",
     "role": "Ph.D. in Geographic Information Science",
     "location": "Beijing, China",
     "date": "Sep. 2021 – Jun. 2025",
-    "detail": "Advisors: Lun Wu, <a href=\"https://scholar.google.com/citations?user=Xh_lRY4AAAAJ&amp;hl=en\">Yu Liu</a>, <a href=\"https://scholar.google.com/citations?user=dc1TzLoAAAAJ&amp;hl=en\">Fan Zhang</a>"
+    "detail": "Advisors: Lun Wu, <a href=\"https://scholar.google.com/citations?user=Xh_lRY4AAAAJ&amp;hl=en\">Yu Liu</a>, <a href=\"https://scholar.google.com/citations?user=dc1TzLoAAAAJ&amp;hl=en\">Fan Zhang</a>",
+    "logo": "peking.png"
   },
   {
     "institution": "Wuhan University",
     "role": "M.S. in Geographic Information Science",
     "location": "Wuhan, China",
     "date": "Sep. 2018 – Jun. 2021",
-    "detail": "Advisor: <a href=\"https://only4john.github.io/\">Teng Fei</a>"
+    "detail": "Advisor: <a href=\"https://only4john.github.io/\">Teng Fei</a>",
+    "logo": "wuhan.png"
   },
   {
     "institution": "Wuhan University",
     "role": "B.Sc. in Geographic Science",
     "location": "Wuhan, China",
     "date": "Sep. 2013 – Jun. 2017",
-    "detail": "Advisors: Yiyun Chen, <a href=\"https://only4john.github.io/\">Teng Fei</a>"
+    "detail": "Advisors: Yiyun Chen, <a href=\"https://only4john.github.io/\">Teng Fei</a>",
+    "logo": "wuhan.png"
   }
 ]

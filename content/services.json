@@ -7,7 +7,8 @@
         "year": "2026",
         "title": "Geospatial Artificial Intelligence for Urban Sustainability",
         "venue": "Transactions in Urban Data, Science, and Technology",
-        "url": "https://journals.sagepub.com/page/tus/calls-for-papers/geospatial-artificial-intelligence-for-urban-sustainability"
+        "url": "https://journals.sagepub.com/page/tus/calls-for-papers/geospatial-artificial-intelligence-for-urban-sustainability",
+        "image": "tus.jpg"
       }
     ]
   },
@@ -20,7 +21,8 @@
         "title": "1st International Workshop on Geography According to Foundation Models",
         "venue": "AGILE 2026",
         "location": "Tartu, Estonia",
-        "url": "https://stko-lab.github.io/agile2026-geofm/"
+        "url": "https://stko-lab.github.io/agile2026-geofm/",
+        "image": "agile.png"
       }
     ]
   },

@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from collections import Counter
 import re
-from generate import live_doi, legacy_news_links, out, pages, papers, highlights, news, data, person, introduction
+from generate import live_doi, legacy_news_links, out, pages, papers, highlights, news, data, person, introduction, main_nav, more_nav
 from html import escape
 class Scan(HTMLParser):
     def __init__(self):
@@ -31,10 +31,31 @@ for f in out.rglob('*.html'):
         target=legacy[f.relative_to(out).as_posix()]
         assert tree.refs==[target] and ('content="0;url='+escape(target)+'"') in source
     assert tree.h1==1,f
+    if f.name=='index.html':
+        menu=source.split('<nav id="nav"',1)[1].split('</nav>',1)[0]
+        assert 'data-route="grants"' in menu.split('<details',1)[0],f
+        assert menu.count('aria-current="page"')==1,f
+        assert re.findall('data-route="([a-z]+)"',menu)==[*main_nav,*more_nav,'cv'],f
     assert len(set(tree.ids))==len(tree.ids), (f,Counter(tree.ids))
     assert '@home' not in source and 'href="@' not in source
     docs[f.resolve()]=tree
 assert len(docs)==len(pages)+1+len(legacy)+sum(bool(n.get('title')) for n in news)
+assert sorted([*main_nav,*more_nav,'cv'])==sorted(pages)
+grants=(out/'grants/index.html').read_text(encoding="utf-8")
+assert grants.count('<article class="grant">')==len(data('grants'))
+for grant in data('grants'):
+    assert all(escape(value) in grants for value in grant.values())
+    assert all(grant[k].startswith('https://') for k in ('program','project'))
+experience=(out/'experiences/index.html').read_text(encoding="utf-8")
+assert '<p class="lead">' not in experience
+for page in ('experiences','cv'):
+    source=(out/page/'index.html').read_text(encoding="utf-8")
+    assert source.count('class="record institution"')==len(data('experiences'))
+    for item in data('experiences'):
+        assert 'assets/img/marks/'+item['logo'] in source and escape(item['institution']) in source
+awards=(out/'awards/index.html').read_text(encoding="utf-8")
+for item in data('awards'):
+    assert 'class="icon '+item['icon']+'"' in awards and escape(item['title']) in awards
 for f,doc in docs.items():
     for link in doc.refs:
         ref=urlsplit(link)
@@ -117,6 +138,9 @@ assert person["chinese"] in introduction()
 assert all(x not in introduction() for x in ('**','](', '{name}', '{chinese}'))
 journals = [j for group in data('services') for j in group.get('journals',[])]
 service = (out/'services/index.html').read_text(encoding="utf-8")
+for group in data('services'):
+    for entry in group.get('entries',[]):
+        assert 'assets/img/marks/'+entry['image'] in service and escape(entry['title']) in service
 assert len({j['cover'] for j in journals}) == len(journals)
 assert service.count('assets/img/journals/') == len(journals)
 for j in journals:

@@ -6,48 +6,55 @@
     "detail": "",
     "links": {
       "Travel award": "https://sigspatial2026.sigspatial.org/travel-grant.html"
-    }
+    },
+    "icon": "travel"
   },
   {
     "year": "2025",
     "title": "Postdoc-NeT-AI Fellowship on Explainable AI",
     "venue": "German Academic Exchange Service (DAAD), Germany",
     "detail": "",
-    "links": {}
+    "links": {},
+    "icon": "fellowship"
   },
   {
     "year": "2022",
     "title": "Visiting Doctoral Research Scholarship",
     "venue": "China Scholarship Council (CSC)",
     "detail": "",
-    "links": {}
+    "links": {},
+    "icon": "scholarship"
   },
   {
     "year": "2020",
     "title": "Excellent Graduate Student",
     "venue": "Wuhan University",
     "detail": "",
-    "links": {}
+    "links": {},
+    "icon": "distinction"
   },
   {
     "year": "2020",
     "title": "Kwang-Hua Scholarship",
     "venue": "Wuhan University",
     "detail": "",
-    "links": {}
+    "links": {},
+    "icon": "scholarship"
   },
   {
     "year": "2020",
     "title": "Second-Class Scholarship",
     "venue": "Wuhan University",
     "detail": "",
-    "links": {}
+    "links": {},
+    "icon": "scholarship"
   },
   {
     "year": "2015",
     "title": "Third-Class Scholarship",
     "venue": "Wuhan University",
     "detail": "",
-    "links": {}
+    "links": {},
+    "icon": "scholarship"
   }
 ]

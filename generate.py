@@ -12,8 +12,14 @@ def data(key):
 person=data('profile')
 social=person["links"]
 news=sorted(data('news'),key=lambda a:a['date'],reverse=True)
-pages=dict(home="Home",publications="Publications",teaching="Teaching",talks="Talks",news="News",experiences="Experience",awards="Awards",services="Service",cv="CV")
+pages=dict(home="Home",publications="Publications",grants="Grants",teaching="Teaching",talks="Talks",news="News",experiences="Experience",awards="Awards",services="Service",cv="CV")
+main_nav=('home','publications','grants','teaching','talks','news')
+more_nav=('experiences','awards','services')
 icons={
+"travel":'<path d="M21 3c-1-1-3-.4-4.3.9l-4.5 4.5-8.1-1.6-1.6 1.6 6.7 3.2-3.8 4.6-2.6.1-1.1 1.1 3.1 1.8 1.8 3.1 1.1-1.1.1-2.6 4.6-3.8 3.2 6.7 1.6-1.6-1.6-8.1 4.5-4.5C21.4 6 22 4 21 3Z"/>',
+"fellowship":'<circle cx="12" cy="9" r="6.5"/><path d="M8 14.5 6 22l6-3 6 3-2-7.5M9.5 9l1.7 1.7L15 7"/>',
+"scholarship":'<path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/>',
+"distinction":'<path d="M6 3h12v5c0 4-2.5 7-6 7s-6-3-6-7zM6 5H2c0 5 2 7 6 7m10-7h4c0 5-2 7-6 7M12 15v4m-5 2h10m-8 0 1-2h4l1 2"/>',
 "forward":'<path d="M4 12h16m-7-7 7 7-7 7"/>',
 "outward":'<path d="M5 19 19 5M6 5h13v13"/>',
 "wall":'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />',
@@ -55,8 +61,8 @@ def nav(k):
 def header():
     return f'''<a href="#main" class="skip">Skip to content</a><header><div class="wrap bar">
     <a class="brand" href="@home"><img src="assets/img/compass.svg" width="34" height="34" alt="">{person["name"]}</a>
-    <nav id="nav" aria-label="Main">{''.join(nav(k) for k in list(pages)[:5])}
-    <details class="more"><summary>More {icon("down")}</summary><div>{''.join(nav(k) for k in list(pages)[5:-1])}</div></details>{nav('cv')}</nav>
+    <nav id="nav" aria-label="Main">{''.join(nav(k) for k in main_nav)}
+    <details class="more"><summary>More {icon("down")}</summary><div>{''.join(nav(k) for k in more_nav)}</div></details>{nav('cv')}</nav>
     <button class="theme" type="button" aria-label="Dark mode" title="Toggle light and dark mode" aria-pressed="false">{icon("moon")}{icon("sun")}</button>
     <button type="button" class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav">{icon("menu")}</button></div></header>'''
 def footer():
@@ -216,12 +222,36 @@ def talks():
         if 'publication' in event:urls['Publication']=event['publication']
         return row(event['description'][0],event['title'],esc(event['institution']),esc(event['location']),urls)
     return ''.join('<h2>'+esc(g['title'])+'</h2>'+''.join(item(x) for x in g['contents']) for g in talk_groups)
+def mark(filename):
+    return f'<img src="assets/img/marks/{esc(filename)}" alt="" decoding="async">'
+def illustrated_entry(style, image, when, title, description, detail='', urls=None):
+    detail_html=f'<p class="minor">{detail}</p>' if detail else ''
+    return f'''<article class="record {style}">
+      <div class="emblem" aria-hidden="true">{image}</div>
+      <span class="date">{esc(when)}</span>
+      <div class="record-text"><h3>{esc(title)}</h3><p>{esc(description)}</p>{detail_html}{links(urls)}</div>
+    </article>'''
+def background(x,compact=False):
+    if compact:
+        return illustrated_entry('institution',mark(x['logo']),x['date'],x['role'],x['institution'])
+    return illustrated_entry('institution',mark(x['logo']),x['date'],x['institution'],x['role']+' · '+x['location'],x['detail'])
 def experience():
     items=data('experiences')
-    def item(x):return row(x["date"],x["institution"],x["role"]+" · "+x["location"],x["detail"])
-    return '''<p class="lead">I work in the <a href="https://geographie.univie.ac.at/en/">Department of Geography and Regional Research</a> at the University of Vienna. My research brings together GIScience, GeoAI and computer vision.</p><h2>Appointments</h2>'''+''.join(map(item,items[:2]))+'<h2>Education</h2>'+''.join(map(item,items[2:]))
+    return '<h2>Appointments</h2>'+''.join(map(background,items[:2]))+'<h2>Education</h2>'+''.join(map(background,items[2:]))
 def awards():
-    return ''.join(row(x["year"],x["title"],x["venue"],x['detail'],x['links']) for x in data('awards'))
+    return ''.join(illustrated_entry('award '+x['icon'],icon(x['icon']),x['year'],x['title'],x['venue'],x['detail'],x['links']) for x in data('awards'))
+def grants():
+    def grant(x):
+        fields=[('Role',x['role']),('Funding',x['amount']),('Project period',x['period'])]
+        facts=''.join(f'<div><dt>{label}</dt><dd>{esc(value)}</dd></div>' for label,value in fields)
+        return f'''<article class="grant">
+          <div class="grant-funder">{mark(x['logo'])}<div><p>{esc(x['city'])}</p><p lang="de">{esc(x['funder'])}</p></div></div>
+          <h2>{esc(x['title'])}</h2><p class="grant-subtitle">{esc(x['subtitle'])}</p>
+          <dl>{facts}</dl>
+          <div class="links"><a href="{esc(x['project'])}">University of Vienna project record {icon('outward')}</a>
+          <a href="{esc(x['program'])}">Funding program {icon('outward')}</a></div>
+        </article>'''
+    return ''.join(map(grant,data('grants')))
 def reviewing(group):
     items=[]
     for j in group['journals']:
@@ -243,7 +273,9 @@ def services():
             continue
         s+='<h2>'+esc(g['title'])+'</h2>'
         for x in g.get('entries',[]):
-            s+=row(x.get('year') or x['date'],x['title'],x['role']+' · '+x['venue'],x.get('location',''),{'Special issue' if 'year' in x else 'Workshop':x['url']})
+            label='Special issue' if 'year' in x else 'Workshop'
+            desc=' · '.join(v for v in (x['role'],x['venue'],x.get('location')) if v)
+            s+=illustrated_entry('service',mark(x['image']),x.get('year') or x['date'],x['title'],desc,urls={label:x['url']})
     return s
 def story(n,full=False):
     title=n.get('title')
@@ -266,9 +298,10 @@ def cv():
       <p>Department of Geography and Regional Research</p>{bio_links()}
       <div class="cvlinks"><a class="solid" download="Yingjing_Huang_CV.pdf" href="assets/pdf/YingjingCV.pdf">Download CV</a>
       <a href="assets/pdf/YingjingCV.pdf" target="_blank" rel="noopener">View PDF</a></div>
-      <h2>Academic background</h2>'''+''.join(row(x['date'],x['role'],x['institution']) for x in data('experiences'))
+      <h2>Academic background</h2>'''+''.join(background(x,compact=True) for x in data('experiences'))
 def contents():
     allpages={'home':('',home()),'publications':('Publications',publications()),'experiences':('Experience',experience()),'teaching':('Teaching',teaching()),'talks':('Talks',talks()),'awards':('Honors and awards',awards()),'services':('Academic service',services()),'cv':('Curriculum vitae',cv()),'news':('News',''.join(story(n) for n in news))}
+    allpages['grants']=('Grants',grants())
     for n in news:
         if n.get('title'):allpages['news/'+n['id']]=(n['title'],story(n,True))
     return allpages
